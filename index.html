@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aliza Mukri — Customer Support Specialist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FAF6EF;
+    --bg-card: #F3ECDD;
+    --ink: #2B2622;
+    --ink-soft: #6B6154;
+    --accent: #8A6A4B;
+    --accent-warm: #C4844E;
+    --line: #E2D6C0;
+    --paper-edge: #EDE4D3;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(43,38,34,0.035) 1px, transparent 0);
+    background-size: 22px 22px;
+    z-index: 0;
+  }
+
+  a { color: inherit; }
+
+  .wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 28px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ---------- Header / Hero ---------- */
+
+  header {
+    padding: 96px 0 64px;
+  }
+
+  .eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 22px;
+  }
+
+  h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: clamp(42px, 8vw, 64px);
+    line-height: 1.04;
+    letter-spacing: -0.01em;
+    margin-bottom: 20px;
+  }
+
+  h1 em {
+    font-style: italic;
+    font-weight: 500;
+    color: var(--accent);
+  }
+
+  .tagline {
+    font-size: 18px;
+    color: var(--ink-soft);
+    max-width: 520px;
+    margin-bottom: 32px;
+  }
+
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 0;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+
+  .meta-row a {
+    text-decoration: none;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 1px;
+    transition: border-color 0.15s ease, color 0.15s ease;
+  }
+
+  .meta-row a:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .meta-sep {
+    margin: 0 12px;
+    color: var(--line);
+  }
+
+  /* ---------- Section shared ---------- */
+
+  section {
+    padding: 56px 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .section-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 28px;
+  }
+
+  /* ---------- Summary ---------- */
+
+  .summary p {
+    font-size: 17px;
+    max-width: 620px;
+    color: var(--ink);
+  }
+
+  /* ---------- Experience — index-card record signature ---------- */
+
+  .record {
+    position: relative;
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    padding: 26px 28px 24px;
+    margin-bottom: 20px;
+  }
+
+  .record:last-child { margin-bottom: 0; }
+
+  .record::before {
+    content: attr(data-tab);
+    position: absolute;
+    top: -11px;
+    left: 24px;
+    background: var(--accent);
+    color: var(--bg);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 2px;
+  }
+
+  .record-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    margin-bottom: 4px;
+    margin-top: 6px;
+  }
+
+  .record-role {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 21px;
+  }
+
+  .record-date {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--ink-soft);
+    white-space: nowrap;
+  }
+
+  .record-org {
+    color: var(--accent);
+    font-size: 14.5px;
+    font-weight: 500;
+    margin-bottom: 14px;
+  }
+
+  .record ul {
+    list-style: none;
+  }
+
+  .record li {
+    position: relative;
+    padding-left: 18px;
+    font-size: 15px;
+    color: var(--ink);
+    margin-bottom: 9px;
+  }
+
+  .record li:last-child { margin-bottom: 0; }
+
+  .record li::before {
+    content: "–";
+    position: absolute;
+    left: 0;
+    color: var(--accent-warm);
+  }
+
+  /* ---------- Skills ---------- */
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px 28px;
+  }
+
+  .skill-item {
+    border-left: 2px solid var(--accent-warm);
+    padding-left: 14px;
+  }
+
+  .skill-title {
+    font-family: 'Fraunces', serif;
+    font-size: 16.5px;
+    font-weight: 500;
+    margin-bottom: 4px;
+  }
+
+  .skill-desc {
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    line-height: 1.5;
+  }
+
+  .tools-line {
+    margin-top: 28px;
+    padding-top: 24px;
+    border-top: 1px dashed var(--line);
+    font-size: 14px;
+    color: var(--ink-soft);
+  }
+
+  .tools-line strong {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .pill {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    padding: 5px 11px;
+    background: var(--paper-edge);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    color: var(--ink);
+  }
+
+  /* ---------- Education ---------- */
+
+  .edu-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .edu-item:last-child { border-bottom: none; }
+
+  .edu-name {
+    font-family: 'Fraunces', serif;
+    font-size: 17px;
+    font-weight: 500;
+  }
+
+  .edu-date {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12.5px;
+    color: var(--ink-soft);
+  }
+
+  /* ---------- Footer ---------- */
+
+  footer {
+    padding: 48px 0 80px;
+    border-top: 1px solid var(--line);
+    text-align: center;
+  }
+
+  .footer-note {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--ink-soft);
+    letter-spacing: 0.02em;
+  }
+
+  .footer-langs {
+    margin-top: 10px;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+
+  /* ---------- Focus states ---------- */
+
+  a:focus-visible {
+    outline: 2px solid var(--accent-warm);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  /* ---------- Responsive ---------- */
+
+  @media (max-width: 600px) {
+    header { padding: 64px 0 48px; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .record-head { flex-direction: column; align-items: flex-start; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header>
+    <div class="eyebrow">Portfolio — Customer Support &amp; Client Records</div>
+    <h1>Aliza Mukri<br><em>keeps every case straight.</em></h1>
+    <p class="tagline">Customer support and client-data specialist based in Mumbai — resolving inquiries, maintaining accurate records, and coordinating across teams so nothing falls through the cracks.</p>
+    <div class="meta-row">
+      <a href="mailto:mukrializa954@gmail.com">mukrializa954@gmail.com</a>
+      <span class="meta-sep">·</span>
+      <a href="tel:+918657722436">+91 86577 22436</a>
+      <span class="meta-sep">·</span>
+      <span>Mumbai, India</span>
+    </div>
+  </header>
+
+  <section class="summary">
+    <div class="section-label">Summary</div>
+    <p>Customer-focused professional with experience managing client accounts, resolving inquiries, and maintaining accurate records across CRM and data-tracking systems in fast-paced, deadline-driven environments. Skilled at troubleshooting client issues, documenting case history, and coordinating across teams to ensure timely resolution — with a calm, solutions-oriented approach under pressure.</p>
+  </section>
+
+  <section>
+    <div class="section-label">Experience</div>
+
+    <div class="record" data-tab="Current">
+      <div class="record-head">
+        <div class="record-role">Data Management Support / Sales Coordinator</div>
+        <div class="record-date">Jul 2023 — Present</div>
+      </div>
+      <div class="record-org">Ego Premium Pvt. Ltd., Mumbai</div>
+      <ul>
+        <li>Primary point of contact for client order and account inquiries, resolving issues promptly to maintain strong client relationships.</li>
+        <li>Maintains daily client and lead data in structured tracking systems, ensuring accurate records and complete documentation of every interaction.</li>
+        <li>Generates operational status reports on client accounts and order activity for management decision-making.</li>
+        <li>Coordinates with internal teams to resolve order and delivery issues within deadlines, escalating priority items as needed.</li>
+        <li>Optimized order-processing workflows by systematically updating client records, improving turnaround accuracy and reducing delivery errors.</li>
+      </ul>
+    </div>
+
+    <div class="record" data-tab="2022–23">
+      <div class="record-head">
+        <div class="record-role">Client Data Specialist / Sales Executive</div>
+        <div class="record-date">Dec 2022 — Jun 2023</div>
+      </div>
+      <div class="record-org">Club Mahindra Holidays, Mumbai</div>
+      <ul>
+        <li>Handled inbound and outbound client inquiries, evaluating each request and providing tailored, first-contact resolutions.</li>
+        <li>Documented and maintained comprehensive client records to support consistent follow-up and case continuity.</li>
+        <li>Analyzed client concerns and coordinated appropriate solutions to improve satisfaction and engagement.</li>
+        <li>Captured and organized customer data accurately during live interactions, supporting dependable record-keeping.</li>
+      </ul>
+    </div>
+
+    <div class="record" data-tab="2022">
+      <div class="record-head">
+        <div class="record-role">Customer Outreach Coordinator / Tele-Caller</div>
+        <div class="record-date">Mar 2022 — Nov 2022</div>
+      </div>
+      <div class="record-org">A R Holidays, Mumbai</div>
+      <ul>
+        <li>Resolved customer concerns directly, accurately logging interaction history and issue details in the internal system.</li>
+        <li>Maintained and continuously updated large customer contact databases, ensuring accuracy and integrity for outreach.</li>
+        <li>Managed a high volume of customer communications daily while adhering to internal response and resolution expectations.</li>
+        <li>Systematically logged outcomes of each interaction, improving consistency and efficiency of subsequent contact.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-label">Core Skills</div>
+    <div class="skills-grid">
+      <div class="skill-item">
+        <div class="skill-title">Issue Resolution</div>
+        <div class="skill-desc">Troubleshooting client concerns, tracking case history, coordinating timely resolutions.</div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-title">CRM &amp; Ticketing</div>
+        <div class="skill-desc">Structured record maintenance in internal tracking systems; adaptable to Zendesk.</div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-title">Client Relationships</div>
+        <div class="skill-desc">Managing contact databases, account records, and communication history.</div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-title">Data Accuracy</div>
+        <div class="skill-desc">Maintaining high data integrity across client records and operational reports.</div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-title">Cross-Team Coordination</div>
+        <div class="skill-desc">Liaising between clients and internal teams to resolve requests within deadlines.</div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-title">Communication</div>
+        <div class="skill-desc">Fluent, professional English with strong interpersonal and emotional intelligence.</div>
+      </div>
+    </div>
+
+    <div class="tools-line">
+      <strong>Tools &amp; languages</strong>
+      <div class="pill-row">
+        <span class="pill">Google Workspace</span>
+        <span class="pill">Microsoft Office</span>
+        <span class="pill">Tally ERP</span>
+        <span class="pill">MSCIT</span>
+        <span class="pill">Hindi</span>
+        <span class="pill">Marathi</span>
+        <span class="pill">English</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-label">Education</div>
+    <div class="edu-item">
+      <div class="edu-name">Bachelor of Commerce — Mumbai University</div>
+      <div class="edu-date">2022 — 2026</div>
+    </div>
+    <div class="edu-item">
+      <div class="edu-name">Higher Secondary Certificate — Business/Commerce</div>
+      <div class="edu-date">2020 — 2022</div>
+    </div>
+    <div class="edu-item">
+      <div class="edu-name">Secondary School Certificate</div>
+      <div class="edu-date"></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-note">Let's talk — mukrializa954@gmail.com</div>
+    <div class="footer-langs">Travelling · Dancing</div>
+  </footer>
+
+</div>
+
+</body>
+</html>
